@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farmers Market Direct - Admin Dashboard</title>
+    <link rel="stylesheet" href="admin-styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Admin Header -->
+    <header class="admin-header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-seedling"></i>
+                <h1>Farmers Market Direct - Admin</h1>
+            </div>
+            <nav class="admin-nav">
+                <ul>
+                    <li><a href="#dashboard" class="active">Dashboard</a></li>
+                    <li><a href="#products">Products</a></li>
+                    <li><a href="#orders">Orders</a></li>
+                    <li><a href="#messages">Messages</a></li>
+                    <li><a href="index.html">Back to Store</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Dashboard Section -->
+    <section class="dashboard" id="dashboard">
+        <div class="container">
+            <h2>Admin Dashboard</h2>
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3>Total Orders</h3>
+                    <p id="totalOrders">0</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-box"></i>
+                    <h3>Total Products</h3>
+                    <p id="totalProducts">0</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3>Messages</h3>
+                    <p id="totalMessages">0</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-dollar-sign"></i>
+                    <h3>Total Revenue</h3>
+                    <p id="totalRevenue">₱0.00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="admin-products" id="products">
+        <div class="container">
+            <h2>Manage Products</h2>
+            <button class="add-product-btn" onclick="openAddProductModal()">
+                <i class="fas fa-plus"></i> Add New Product
+            </button>
+            <div class="product-list" id="productList">
+                <!-- Products will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Orders Section -->
+    <section class="admin-orders" id="orders">
+        <div class="container">
+            <h2>Manage Orders</h2>
+            <div class="order-list" id="orderList">
+                <!-- Orders will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Messages Section -->
+    <section class="admin-messages" id="messages">
+        <div class="container">
+            <h2>Customer Messages</h2>
+            <div class="message-list" id="messageList">
+                <!-- Messages will be dynamically loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Add Product Modal -->
+    <div class="modal" id="addProductModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Product</h3>
+                <button class="close-modal" onclick="closeAddProductModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="addProductForm">
+                <div class="form-group">
+                    <input type="text" id="productName" placeholder="Product Name" required>
+                    <input type="number" id="productPrice" placeholder="Price (₱)" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="productDescription" placeholder="Description" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="productImage" placeholder="Image URL">
+                    <input type="text" id="productFallback" placeholder="Fallback Emoji (e.g., 🍎)" required>
+                </div>
+                <div class="form-group">
+                    <select id="productCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="vegetables">Vegetables</option>
+                        <option value="fruits">Fruits</option>
+                        <option value="dairy">Dairy</option>
+                        <option value="bakery">Bakery</option>
+                    </select>
+                    <select id="productVendor" required>
+                        <option value="">Select Vendor</option>
+                        <option value="Johnson Farm">Johnson Farm</option>
+                        <option value="Baker's Delight">Baker's Delight</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <input type="number" id="productStock" placeholder="Stock Quantity" required>
+                </div>
+                <button type="submit" class="submit-btn">Add Product</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Product Modal -->
+    <div class="modal" id="editProductModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Product</h3>
+                <button class="close-modal" onclick="closeEditProductModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="editProductForm">
+                <input type="hidden" id="editProductId">
+                <div class="form-group">
+                    <input type="text" id="editProductName" placeholder="Product Name" required>
+                    <input type="number" id="editProductPrice" placeholder="Price (₱)" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="editProductDescription" placeholder="Description" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="editProductImage" placeholder="Image URL">
+                    <input type="text" id="editProductFallback" placeholder="Fallback Emoji (e.g., 🍎)" required>
+                </div>
+                <div class="form-group">
+                    <select id="editProductCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="vegetables">Vegetables</option>
+                        <option value="fruits">Fruits</option>
+                        <option value="dairy">Dairy</option>
+                        <option value="bakery">Bakery</option>
+                    </select>
+                    <select id="editProductVendor" required>
+                        <option value="">Select Vendor</option>
+                        <option value="Johnson Farm">Johnson Farm</option>
+                        <option value="Baker's Delight">Baker's Delight</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <input type="number" id="editProductStock" placeholder="Stock Quantity" required>
+                </div>
+                <button type="submit" class="submit-btn">Update Product</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin-script.js"></script>
+</body>
+</html>
